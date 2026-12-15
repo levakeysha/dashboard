@@ -1,1 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Utama 🏡 —Bugenvil 25</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        :root {
+            --sunrise-1: #ff7e5f;
+            --sunrise-2: #feb47b;
+            --violet-1: #6a11cb;
+            --violet-2: #2575fc;
+            --soft-white: #fffaf5;
+            --text-dark: #3b2a4a;
+            --text-soft: #6b5a7a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 25%, #c9a7eb 65%, #8a6fd6 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px 20px 30px;
+            color: var(--text-dark);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Ornamen lembut di background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -120px;
+            right: -120px;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: -150px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,214,165,0.45) 0%, rgba(255,214,165,0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            max-width: 780px;
+            margin-bottom: 45px;
+            position: relative;
+            z-index: 1;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            color: #7a3f8f;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            line-height: 1.2;
+            color: #4a1e5c;
+            margin-bottom: 18px;
+            text-shadow: 0 2px 12px rgba(255,255,255,0.5);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, #e0533d, #b43a8f);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.12rem;
+            color: var(--text-soft);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .hero .quote {
+            margin-top: 22px;
+            font-size: 1rem;
+            color: #7a3f8f;
+            font-weight: 600;
+        }
+
+        /* ===== GRID KARTU ===== */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            justify-content: center;
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            padding: 34px 28px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(90, 40, 120, 0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.25s; }
+        .card:nth-child(3) { animation-delay: 0.4s; }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 45px rgba(120, 50, 150, 0.3);
+        }
+
+        .card .icon {
+            font-size: 3rem;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+        }
+
+        .card h2 {
+            font-size: 1.35rem;
+            color: #4a1e5c;
+            margin-bottom: 10px;
+        }
+
+        .card .desc {
+            font-size: 0.92rem;
+            color: var(--text-soft);
+            line-height: 1.55;
+            margin-bottom: 22px;
+            min-height: 66px;
+        }
+
+        .card a {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(90deg, #ff7e5f, #e0533d);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.4px;
+            box-shadow: 0 6px 18px rgba(224, 83, 61, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+        }
+
+        .card a:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 26px rgba(224, 83, 61, 0.5);
+            background: linear-gradient(90deg, #ff9671, #ee604a);
+        }
+
+        /* Warna khusus per kartu */
+        .card.mobil a {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            box-shadow: 0 6px 18px rgba(106, 17, 203, 0.35);
+        }
+        .card.mobil a:hover {
+            background: linear-gradient(90deg, #8a3ce0, #3d8bff);
+            box-shadow: 0 10px 26px rgba(106, 17, 203, 0.5);
+        }
+
+        .card.bri a {
+            background: linear-gradient(90deg, #f7971e, #ffb347);
+            color: #4a1e5c;
+            box-shadow: 0 6px 18px rgba(247, 151, 30, 0.4);
+        }
+        .card.bri a:hover {
+            background: linear-gradient(90deg, #ffc15c, #ffcf80);
+            box-shadow: 0 10px 26px rgba(247, 151, 30, 0.55);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: 55px;
+            text-align: center;
+            color: #6b3a7d;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+        }
+
+        footer .pep {
+            font-style: italic;
+            font-size: 1.02rem;
+            color: #4a1e5c;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        footer a {
+            color: #b43a8f;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        footer a:hover {
+            color: #e0533d;
+        }
+
+        /* ===== ANIMASI ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 720px) {
+            body { padding: 32px 16px 24px; }
+            .hero h1 { font-size: 2.05rem; }
+            .hero p { font-size: 1rem; }
+            .container { gap: 20px; }
+            .card { width: 100%; max-width: 380px; }
+            .card .desc { min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+        <div class="badge">☀️ Bugenvil 25</div>
+        <h2>Melangkah <span>Optimis</span>,<br>Menuju Keluarga yang Lebih Baik</h2>
+        <p>
+            Menyusun langkah, menjaga hati tetap tenang 🌱
+        </p>
+        <div class="quote">
+            "Keluarga yang kuat bukan yang tidak punya masalah,<br>
+            tetapi yang memilih saling menguatkan setiap hari."
+        </div>
+    </header>
+
+    <!-- ===== KARTU MENU ===== -->
+    <main class="container">
+
+        <!-- Pengeluaran Keluarga -->
+        <section class="card">
+            <div>
+                <div class="icon">💜</div>
+                <h2>Pengeluaran Keluarga</h2>
+                <p class="desc">
+                    Catat setiap pengeluaran dengan sadar & penuh rasa syukur.
+                    
+                </p>
+            </div>
+            <a href="https://levakeysha.github.io/bugenvil25/">Buka Pengeluaran</a>
+        </section>
+
+        <!-- Rencana Pembelian Mobil -->
+        <section class="card mobil">
+            <div>
+                <div class="icon">🚗</div>
+                <h2>Rencana Pembelian Mobil</h2>
+                <p class="desc">
+                    Susun target, hitung kemampuan,
+                    raih kendaraan impian .
+                </p>
+            </div>
+            <a href="https://autopintar.levakeysha.workers.dev/">Buka Rencana Mobil</a>
+        </section>
+
+        <!-- Angsuran BRI -->
+        <section class="card bri">
+            <div>
+                <div class="icon">🏦</div>
+                <h2>Angsuran BRI</h2>
+                <p class="desc">
+                    Pantau jadwal dan nominal angsuran 
+                </p>
+            </div>
+            <a href="https://levakeysha.github.io/angsuranbri/">Buka Angsuran BRI</a>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+    </footer>
+
+</body>
+</html>
